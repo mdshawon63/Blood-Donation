@@ -1,215 +1,116 @@
-# Blood Donate & Request System
+🩸 Blood Donation
 
-A practical Django web application for connecting blood donors with people who urgently need blood.
+A free, open platform that helps people find blood donors quickly. Donors can register and list themselves, and people in need can post blood requests that anyone can see.
 
-## Features
+Live demo
 
-- User Registration
-- User Login and Logout
-- User Profile
-- Profile Update
-- Donor Profile
-- Donor Create, Read, Update and Delete
-- Donor Search
-- Blood Group Filter
-- Location Filter
-- Availability Filter
-- Blood Request
-- Blood Request Create, Read, Update and Delete
-- My Blood Requests
-- Blood Request Search
-- Blood Group Filter
-- Location Filter
-- Status Filter
-- Request Status Update
-- Pending / Fulfilled / Cancelled status
-- Profile Picture Upload
-- Django Admin Panel
-- Bootstrap Responsive UI
-- Django Messages
-- Basic Form Validation
+Frontend: https://blood-donation-mdshawon63.vercel.app
+Backend API: https://blood-donation-lwp2.onrender.com/api/
 
-## Technologies
+The backend runs on a free Render plan and sleeps after ~15 minutes of inactivity. The first request after a pause can take 30–60 seconds.
 
-- Python
-- Django
-- SQLite
-- HTML
-- CSS
-- Bootstrap
-- JavaScript
-- Pillow
-- python-dotenv
+Features
+Public donor list showing each donor's blood group and when they last donated
+Free user registration and login (name, address, phone number, optional photo)
+Blood request posts with contact number, address and optional photo
+Token-based authentication: anyone can browse, only logged-in users can create or change data
+Photo uploads stored on Cloudinary
+Django admin panel for moderation
+Tech Stack
+Layer	Technology
+Frontend	React, Vite, Tailwind CSS
+Backend	Python, Django, Django REST Framework
+Database	PostgreSQL (Neon)
+Image storage	Cloudinary
+Hosting	Vercel (frontend), Render (backend)
+Architecture
+Browser → Vercel (React) → Render (Django REST API) → Neon (PostgreSQL)
+                                        └──────────→ Cloudinary (images)
 
-## Project Structure
+The frontend and backend are deployed separately. The frontend calls the API through VITE_API_URL, and the backend allows the frontend's origin through FRONTEND_URL (CORS).
 
-blood_donation/
-│
-├── manage.py
-├── requirements.txt
-├── .env
-├── .gitignore
-│
-├── config/
-│
-├── accounts/
-│
-├── donors/
-│
-├── requests/
-│
-├── templates/
-│   ├── accounts/
-│   ├── donors/
-│   ├── requests/
-│   ├── base.html
-│   └── home.html
-│
-├── static/
-│   ├── css/
-│   └── images/
-│
-└── media/
-
-## Installation
-
-Clone the repository:
-
-
-git clone YOUR_GITHUB_REPOSITORY_URL
-
-Go to the project directory:
-
-cd blood_donation
-
-Create virtual environment:
-
+Project Structure
+Blood-Donation/
+├── backend/
+│   ├── manage.py
+│   ├── requirements.txt
+│   ├── build.sh              # Render build script
+│   ├── core/                 # settings, urls, wsgi, storage
+│   └── donors/  requests/  api/
+└── frontend/
+    ├── package.json
+    ├── vercel.json           # SPA rewrite rule
+    └── src/                  # pages, components, api.js
+Run Locally
+Backend
+bash
+cd backend
 python -m venv venv
-
-Activate virtual environment on Windows:
-
-.\venv\Scripts\Activate.ps1
-
-Install dependencies:
-
+# Windows PowerShell:  .\venv\Scripts\Activate.ps1
+# Mac/Linux:           source venv/bin/activate
 pip install -r requirements.txt
-
-Create a `.env` file:
-
-SECRET_KEY=your-secret-key
-DEBUG=True
-
-Run migrations:
-
 python manage.py migrate
-
-Create superuser:
-
 python manage.py createsuperuser
-
-Run the development server:
-
 python manage.py runserver
 
-Open:
+With no DATABASE_URL set, the backend uses a local SQLite database. The API runs at http://127.0.0.1:8000/api/.
 
-http://127.0.0.1:8000/
+Frontend
+bash
+cd frontend
+npm install
+npm run dev
 
-Admin panel:
+The app runs at http://localhost:5173 and talks to http://127.0.0.1:8000/api by default.
 
-http://127.0.0.1:8000/admin/
+Environment Variables
+Backend (Render)
+Variable	Purpose
+DATABASE_URL	Neon PostgreSQL connection string
+SECRET_KEY	Django secret key
+DEBUG	False in production
+PYTHON_VERSION	Python version used by Render (e.g. 3.12.8)
+CLOUDINARY_URL	Cloudinary credentials for image uploads
+FRONTEND_URL	Frontend origin allowed by CORS
 
-## Main Pages
+Optional: ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS. Render also provides RENDER_EXTERNAL_URL and RENDER_EXTERNAL_HOSTNAME, which the settings pick up automatically.
 
-### Home
+Frontend (Vercel)
+Variable	Purpose
+VITE_API_URL	Backend API base URL, including /api
 
-/
+Vite reads VITE_* variables at build time, so redeploy after changing them.
 
+Deployment
+Backend on Render
+Setting	Value
+Root Directory	backend
+Build Command	bash build.sh
+Start Command	gunicorn core.wsgi:application
 
-### Donors
+build.sh installs dependencies, collects static files and runs migrations on every deploy.
 
+Frontend on Vercel
+Setting	Value
+Root Directory	frontend
+Framework Preset	Vite
+Environment Variable	VITE_API_URL
 
-/donors/
+Turn off Deployment Protection → Vercel Authentication so the public can open the site.
 
+Database and images
+Create a PostgreSQL project on Neon and copy the connection string into DATABASE_URL.
+Create a Cloudinary account and copy its API environment variable into CLOUDINARY_URL.
+Create an admin account by running python manage.py createsuperuser with DATABASE_URL set in your terminal.
+Security Notes
+Never commit .env files, connection strings or API secrets.
+Keep DEBUG=False in production.
+If a secret is exposed, rotate it immediately (Neon password, Cloudinary secret, Django SECRET_KEY).
+Roadmap
+Rate limiting and approval flow to reduce fake requests and prank calls
+Hide donor phone numbers from logged-out visitors
+Pagination for large donor lists
+Search and filter by blood group and location
+Author
 
-### Create Donor Profile
-
-/donors/create/
-
-
-### Blood Requests
-
-
-/requests/
-
-### Create Blood Request
-
-
-/requests/create/
-
-
-### My Requests
-
-/requests/my/
-
-
-### Login
-
-
-/login/
-
-
-### Register
-
-
-/register/
-
-### Profile
-
-/profile/
-
-
-## Validation
-
-The application validates:
-
-* Required fields
-* Blood group choices
-* Bangladeshi phone number format
-* Positive number of blood bags
-* Required date cannot be in the past
-* Last donation date cannot be in the future
-* Donor ownership
-* Blood request ownership
-
-## Security
-
-* CSRF protection
-* Login required for protected actions
-* User ownership restrictions
-* `.env` excluded from Git
-* Database excluded from Git
-* Virtual environment excluded from Git
-
-## Future Improvements
-
-* Blood compatibility system
-* Email notifications
-* Donor request/response system
-* Pagination
-* AJAX search
-* Advanced dashboard
-* Emergency request priority
-* Email/SMS notification
-* Deployment
-
-## Author
-
-Md Shawon Sikdar
-
-## Course
-
-Full Stack Web Development with Python, Django, React & AI
-
-
-
+Mohammad Shaon Shikder GitHub: @mdshawon63
