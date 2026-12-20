@@ -84,8 +84,8 @@ export default function DonorDetail() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <div className="rounded-2xl bg-white p-8 shadow">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <div className="rounded-2xl bg-white p-4 shadow sm:p-8">
         <div className="text-center">
           {donor.profile_picture ? (
             <img

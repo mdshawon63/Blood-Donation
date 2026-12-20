@@ -68,7 +68,7 @@ export default function Donors() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
       <div className="mb-8 text-center">
         <h1 className="text-3xl font-extrabold">Find Blood Donors</h1>
         <p className="mt-1 text-gray-500">
@@ -76,7 +76,7 @@ export default function Donors() {
         </p>
       </div>
 
-      <form onSubmit={submit} className="mb-10 rounded-2xl bg-white p-6 shadow">
+      <form onSubmit={submit} className="mb-10 rounded-2xl bg-white p-4 shadow sm:p-6">
         <div className="grid gap-4 md:grid-cols-3">
           <label className="block">
             <span className="mb-1 block font-semibold">Blood Group</span>
@@ -125,10 +125,10 @@ export default function Donors() {
           Show only donors who are ready to donate now
         </label>
 
-        <div className="mt-5 flex gap-3">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <button
             type="submit"
-            className="rounded-lg bg-brand px-6 py-2 font-semibold text-white hover:bg-brand-dark"
+            className="rounded-lg bg-brand px-6 py-2 text-center font-semibold text-white hover:bg-brand-dark"
           >
             🔍 Search
           </button>
@@ -136,7 +136,7 @@ export default function Donors() {
           <button
             type="button"
             onClick={reset}
-            className="rounded-lg border border-gray-300 px-6 py-2 font-semibold text-gray-600 hover:bg-gray-100"
+            className="rounded-lg border border-gray-300 px-6 py-2 text-center font-semibold text-gray-600 hover:bg-gray-100"
           >
             Reset
           </button>

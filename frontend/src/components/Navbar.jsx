@@ -32,7 +32,7 @@ export default function Navbar() {
         <Link
           to="/"
           onClick={close}
-          className="text-2xl font-extrabold text-brand"
+          className="text-xl font-extrabold text-brand sm:text-2xl"
         >
           🩸 BloodLife
         </Link>
@@ -48,7 +48,7 @@ export default function Navbar() {
         <div
           className={`${
             open ? 'flex' : 'hidden'
-          } absolute left-0 top-full w-full flex-col gap-1 border-b bg-white p-4 lg:static lg:flex lg:w-auto lg:flex-row lg:items-center lg:border-0 lg:p-0`}
+          } absolute left-0 top-full max-h-[calc(100vh-4rem)] w-full flex-col gap-1 overflow-y-auto border-b bg-white p-4 shadow-lg lg:static lg:flex lg:max-h-none lg:w-auto lg:flex-row lg:items-center lg:overflow-visible lg:border-0 lg:p-0 lg:shadow-none`}
         >
           <NavLink to="/" end className={linkClass} onClick={close}>
             Home

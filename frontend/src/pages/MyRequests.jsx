@@ -14,9 +14,9 @@ export default function MyRequests() {
   }, [])
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <div className="mb-8 flex items-center justify-between">
-        <h1 className="text-3xl font-extrabold">My Requests</h1>
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
+      <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <h1 className="text-2xl font-extrabold sm:text-3xl">My Requests</h1>
 
         <Link
           to="/requests/new"

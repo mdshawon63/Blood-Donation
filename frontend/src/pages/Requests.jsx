@@ -67,7 +67,7 @@ export default function Requests() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold">Blood Requests</h1>
@@ -86,7 +86,7 @@ export default function Requests() {
         )}
       </div>
 
-      <form onSubmit={submit} className="mb-10 rounded-2xl bg-white p-6 shadow">
+      <form onSubmit={submit} className="mb-10 rounded-2xl bg-white p-4 shadow sm:p-6">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <label className="block">
             <span className="mb-1 block font-semibold">Search</span>
@@ -137,7 +137,7 @@ export default function Requests() {
           </label>
         </div>
 
-        <div className="mt-5 flex gap-3">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <button
             type="submit"
             className="rounded-lg bg-brand px-6 py-2 font-semibold text-white hover:bg-brand-dark"

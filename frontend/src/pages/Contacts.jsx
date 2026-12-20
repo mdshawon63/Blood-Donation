@@ -50,8 +50,8 @@ export default function Contacts() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-3xl font-extrabold">Who viewed my number</h1>
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+      <h1 className="text-2xl font-extrabold sm:text-3xl">Who viewed my number</h1>
 
       <p className="mt-2 text-gray-500">
         Every person who sees your number is saved here. If someone called just
@@ -69,8 +69,8 @@ export default function Contacts() {
       )}
 
       {logs && logs.length > 0 && (
-        <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow">
-          <table className="w-full text-left">
+        <div className="mt-6 overflow-hidden rounded-2xl bg-white shadow">
+          <table className="responsive-table w-full text-left">
             <thead className="border-b bg-gray-50">
               <tr>
                 <th className="p-3">Person</th>
@@ -83,20 +83,20 @@ export default function Contacts() {
             <tbody>
               {logs.map((log) => (
                 <tr key={log.id} className="border-b last:border-0">
-                  <td className="p-3">
+                  <td className="p-3" data-label="Person">
                     {log.viewer_name}{' '}
                     <span className="text-sm text-gray-500">
                       @{log.viewer_username}
                     </span>
                   </td>
 
-                  <td className="p-3">{log.viewer_email}</td>
+                  <td className="p-3" data-label="Email">{log.viewer_email}</td>
 
-                  <td className="p-3">
+                  <td className="p-3" data-label="Time">
                     {new Date(log.created_at).toLocaleString()}
                   </td>
 
-                  <td className="p-3">
+                  <td className="p-3" data-label="Status">
                     {log.reported ? (
                       <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-700">
                         Reported

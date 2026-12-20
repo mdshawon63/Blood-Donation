@@ -109,8 +109,8 @@ export default function DonorForm() {
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-12">
-      <form onSubmit={submit} className="rounded-2xl bg-white p-8 shadow">
+    <div className="mx-auto max-w-xl px-4 py-8 sm:py-12">
+      <form onSubmit={submit} className="rounded-2xl bg-white p-4 shadow sm:p-8">
         <h1 className="text-center text-2xl font-extrabold">
           {editing ? 'Edit Donor Profile' : 'Become a Donor'}
         </h1>

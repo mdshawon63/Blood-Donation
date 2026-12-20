@@ -32,8 +32,8 @@ export default function Login() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
-      <form onSubmit={submit} className="rounded-2xl bg-white p-8 shadow">
+    <div className="mx-auto max-w-md px-4 py-10 sm:py-16">
+      <form onSubmit={submit} className="rounded-2xl bg-white p-4 shadow sm:p-8">
         <h1 className="text-center text-2xl font-extrabold">Login</h1>
 
         {errors.length > 0 && (

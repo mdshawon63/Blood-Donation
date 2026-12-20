@@ -48,36 +48,36 @@ export default function Home() {
 
   return (
     <>
-      <section className="bg-gradient-to-br from-[#7f0000] via-brand to-[#e53935] pb-32 pt-20 text-white">
+      <section className="bg-gradient-to-br from-[#7f0000] via-brand to-[#e53935] pb-24 pt-14 text-white sm:pb-32 sm:pt-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
           <div>
             <span className="inline-block rounded-full bg-white/20 px-4 py-1 text-sm font-semibold">
               🩸 Free blood donor network
             </span>
 
-            <h1 className="mt-5 text-5xl font-extrabold leading-tight md:text-6xl">
+            <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
               Find a donor.
               <br />
               Save a life.
             </h1>
 
-            <p className="mt-5 max-w-lg text-lg text-white/90">
+            <p className="mt-5 max-w-lg text-base text-white/90 sm:text-lg">
               Blood is not always available when you need it. Search donors by
               blood group and area, or register yourself as a donor so people
               can reach you.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 to="/donors"
-                className="rounded-lg bg-white px-6 py-3 text-lg font-semibold text-brand hover:bg-gray-100"
+                className="rounded-lg bg-white px-5 py-3 text-center text-base font-semibold text-brand hover:bg-gray-100 sm:px-6 sm:text-lg"
               >
                 🔍 Find a Donor
               </Link>
 
               <Link
                 to={user ? '/requests/new' : '/register'}
-                className="rounded-lg border-2 border-white px-6 py-3 text-lg font-semibold hover:bg-white/10"
+                className="rounded-lg border-2 border-white px-5 py-3 text-center text-base font-semibold hover:bg-white/10 sm:px-6 sm:text-lg"
               >
                 {user ? 'Request Blood' : 'Join Now'}
               </Link>

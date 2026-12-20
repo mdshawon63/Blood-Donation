@@ -79,8 +79,8 @@ export default function RequestDetail() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <div className="rounded-2xl bg-white p-8 shadow">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <div className="rounded-2xl bg-white p-4 shadow sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-3xl font-extrabold">{request.patient_name}</h1>
 
